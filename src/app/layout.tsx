@@ -4,6 +4,7 @@ import "./globals.css";
 import AuthProvider from "@/components/providers/AuthProvider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import MobileAppBanner from "@/components/layout/MobileAppBanner";
 import AccountDeletedBanner from "@/components/AccountDeletedBanner";
 import NavigationProgress from "@/components/layout/NavigationProgress";
 import { Suspense } from "react";
@@ -173,6 +174,7 @@ export default function RootLayout({
           <NavigationProgress />
         </Suspense>
         <AuthProvider>
+          <MobileAppBanner />
           <Navbar />
           <AccountDeletedBanner />
           <main className="flex-1">{children}</main>

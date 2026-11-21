@@ -24,6 +24,7 @@ import {
   Microscope,
   Cpu,
   Sparkles,
+  Smartphone,
 } from "lucide-react";
 import { NotificationBell } from "./NotificationBell";
 import UserMenu from "./UserMenu";
@@ -264,6 +265,18 @@ export default function Navbar() {
 
           {/* Desktop Direct Actions: + List equipment & Post requirement */}
           <div className="hidden lg:flex items-center space-x-2 flex-shrink-0">
+            {/* Direct CTA: Get Mobile App */}
+            <a
+              href="https://play.google.com/store/apps/details?id=com.labmatrix.market"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-700 hover:text-brand-blue hover:bg-slate-100 transition-all whitespace-nowrap"
+              title="Get Labmatrix Android App on Google Play"
+            >
+              <Smartphone className="w-3.5 h-3.5 text-brand-gold" />
+              <span>Get App</span>
+            </a>
+
             {/* Direct CTA 1: Sell / List Equipment */}
             <Link
               href="/listings/create"
@@ -564,6 +577,40 @@ export default function Navbar() {
                 </Link>
               </div>
             )}
+
+            {/* Mobile App Callout Card */}
+            <div className="pt-2 border-t border-slate-100">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.labmatrix.market"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between p-3 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-slate-700/80 text-white shadow-xs group"
+              >
+                <div className="flex items-center space-x-2.5">
+                  <div className="w-8 h-8 rounded-lg bg-white p-0.5 flex-shrink-0 flex items-center justify-center overflow-hidden">
+                    <Image
+                      src="/icon.png"
+                      alt="Labmatrix App"
+                      width={32}
+                      height={32}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  <div className="text-left">
+                    <p className="text-xs font-bold text-white group-hover:text-brand-gold transition-colors">
+                      Labmatrix Mobile App
+                    </p>
+                    <p className="text-[10px] text-slate-300">
+                      Real-time deal &amp; quote alerts on Android
+                    </p>
+                  </div>
+                </div>
+                <span className="text-[11px] font-bold text-brand-gold bg-brand-gold/15 px-2.5 py-1 rounded-lg border border-brand-gold/30">
+                  Install
+                </span>
+              </a>
+            </div>
           </div>
         </div>
       )}

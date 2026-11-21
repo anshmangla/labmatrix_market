@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import {
   Search,
@@ -18,6 +19,7 @@ import {
   ChevronDown,
   MapPin,
   Clock,
+  Smartphone,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { cachedPublicRead, PUBLIC_LISTINGS_TAG, PUBLIC_REQUIREMENTS_TAG } from "@/lib/public-cache";
@@ -594,6 +596,141 @@ export default async function Home() {
               <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
                 Coordinate instrument inspections, calibration records verification, and secure logistics between laboratories.
               </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5.5 Mobile App B2B Showcase Section */}
+      <section className="py-14 bg-gradient-to-br from-slate-900 via-brand-blue-900 to-slate-950 text-white relative overflow-hidden border-y border-slate-800">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(217,119,6,0.1),transparent_50%)] pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Col: Copy + Feature Badges + Download Buttons (7 cols) */}
+            <div className="lg:col-span-7 space-y-6 text-left">
+              <div className="inline-flex items-center space-x-2 text-[11px] font-bold text-brand-gold bg-brand-gold/10 border border-brand-gold/30 px-3 py-1 rounded-full uppercase tracking-wider">
+                <Smartphone className="w-3.5 h-3.5" />
+                <span>Labmatrix On The Go</span>
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-tight">
+                Trade Scientific Instruments &amp; Spares <br className="hidden sm:inline" />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-200 to-amber-400">
+                  Directly From Your Phone
+                </span>
+              </h2>
+
+              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+                Stay ahead of fast-moving laboratory surplus. Get instant mobile alerts when new certified HPLC, GC-MS, spectroscopy modules, or buyer procurement inquiries are posted across India.
+              </p>
+
+              {/* Feature Highlights Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <div className="bg-slate-800/60 border border-slate-700/60 rounded-xl p-3.5 flex items-start space-x-3">
+                  <div className="p-2 rounded-lg bg-brand-gold/15 text-brand-gold flex-shrink-0">
+                    <CheckCircle2 className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-bold text-white">Real-Time Alerts</h4>
+                    <p className="text-[11px] text-slate-400 mt-0.5">Instant deal &amp; quote notifications</p>
+                  </div>
+                </div>
+
+                <div className="bg-slate-800/60 border border-slate-700/60 rounded-xl p-3.5 flex items-start space-x-3">
+                  <div className="p-2 rounded-lg bg-brand-gold/15 text-brand-gold flex-shrink-0">
+                    <ShieldCheck className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-bold text-white">Deal Desk</h4>
+                    <p className="text-[11px] text-slate-400 mt-0.5">Protected negotiation &amp; verified specs</p>
+                  </div>
+                </div>
+
+                <div className="bg-slate-800/60 border border-slate-700/60 rounded-xl p-3.5 flex items-start space-x-3">
+                  <div className="p-2 rounded-lg bg-brand-gold/15 text-brand-gold flex-shrink-0">
+                    <Cpu className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-bold text-white">On-Site Listing</h4>
+                    <p className="text-[11px] text-slate-400 mt-0.5">Snap photos &amp; list directly from the lab</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Download Buttons */}
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.labmatrix.market"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-900 transition-all shadow-md group"
+                  aria-label="Download Labmatrix Android App on Google Play"
+                >
+                  <svg className="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3.609 1.814L13.792 12 3.61 22.186a2.37 2.37 0 0 1-.61-.942V2.756c.14-.366.353-.69.609-.942zm11.242 11.245l2.427 2.427-11.83 6.83 9.403-9.257zm0-2.118L5.448 1.684l11.83 6.83-2.427 2.427zm1.485 1.059l3.327 1.921a1.2 1.2 0 0 1 0 2.078l-3.327 1.921-2.07-2.07 2.07-1.85z" fill="url(#google-play-section-gradient)" />
+                    <defs>
+                      <linearGradient id="google-play-section-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#00E5FF" />
+                        <stop offset="50%" stopColor="#00C853" />
+                        <stop offset="100%" stopColor="#FFD600" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div className="text-left leading-tight">
+                    <div className="text-[10px] uppercase tracking-wider text-slate-500 font-medium">GET IT ON</div>
+                    <div className="text-sm font-bold text-slate-900 group-hover:text-brand-blue transition-colors">Google Play</div>
+                  </div>
+                </a>
+
+                <div
+                  className="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-slate-800/60 border border-slate-700/70 text-slate-400 cursor-default shadow-xs"
+                  title="iOS App Store version in development"
+                >
+                  <svg className="w-6 h-6 flex-shrink-0 text-slate-400" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.77 1.06-1.84.94-2.91-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.81 1.02.08 2.06-.5 2.69-1.27z" />
+                  </svg>
+                  <div className="text-left leading-tight">
+                    <div className="text-[10px] uppercase tracking-wider text-slate-500 font-medium">Coming Soon on</div>
+                    <div className="text-sm font-bold text-slate-300">App Store</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Col: Phone Mockup Card + QR Code (5 cols) */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="bg-gradient-to-b from-slate-800 to-slate-900 border border-slate-700/80 rounded-3xl p-6 shadow-xl max-w-sm w-full flex flex-col items-center text-center space-y-4">
+                <div className="w-14 h-14 rounded-2xl bg-white p-1.5 shadow-md flex items-center justify-center">
+                  <Image
+                    src="/icon.png"
+                    alt="Labmatrix India App Icon"
+                    width={56}
+                    height={56}
+                    className="w-full h-full object-contain rounded-xl"
+                  />
+                </div>
+
+                <div>
+                  <h3 className="text-base font-bold text-white">Labmatrix India</h3>
+                  <p className="text-xs text-slate-400 mt-0.5">Android Marketplace App • Version 1.0</p>
+                </div>
+
+                {/* QR Code Container */}
+                <div className="bg-white p-3 rounded-2xl shadow-inner border border-slate-200/80">
+                  <Image
+                    src="/app-qr.png"
+                    alt="Scan QR code to install Labmatrix on Google Play"
+                    width={160}
+                    height={160}
+                    className="w-40 h-40 object-contain rounded-lg"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <p className="text-xs font-semibold text-brand-gold">Scan with phone camera</p>
+                  <p className="text-[11px] text-slate-400">Instantly open Google Play Store listing</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
