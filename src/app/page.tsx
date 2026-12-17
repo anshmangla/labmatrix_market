@@ -27,7 +27,7 @@ import { formatPrice, formatRelativeTime } from "@/lib/formatters";
 import { getOptimizedImageUrl, IMAGE_PRESETS } from "@/lib/images";
 import SaveListingButton from "@/components/listings/SaveListingButton";
 import { toJsonLd } from "@/lib/json-ld";
-import { REQUEST_EQUIPMENT_LABEL, SELL_EQUIPMENT_LABEL, SHORT_REQUEST_EQUIPMENT_LABEL } from "@/lib/marketplace-copy";
+import { REQUEST_EQUIPMENT_LABEL, SELL_EQUIPMENT_LABEL } from "@/lib/marketplace-copy";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -278,8 +278,7 @@ export default async function Home() {
               className="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-2 py-2 rounded-xl text-center text-xs sm:px-4 sm:text-sm transition-all"
             >
               <FileQuestion className="w-3.5 h-3.5 shrink-0 text-brand-gold" />
-              <span className="sm:hidden">{SHORT_REQUEST_EQUIPMENT_LABEL}</span>
-              <span className="hidden sm:inline">{REQUEST_EQUIPMENT_LABEL}</span>
+              <span>{REQUEST_EQUIPMENT_LABEL}</span>
             </Link>
 
             <Link

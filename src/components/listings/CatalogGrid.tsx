@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { getOptimizedImageUrl, IMAGE_PRESETS } from "@/lib/images";
 import { formatPrice } from "@/lib/formatters";
-import { REQUEST_EQUIPMENT_LABEL, SELL_EQUIPMENT_LABEL, SHORT_REQUEST_EQUIPMENT_LABEL } from "@/lib/marketplace-copy";
+import { REQUEST_EQUIPMENT_LABEL, SELL_EQUIPMENT_LABEL } from "@/lib/marketplace-copy";
 import SaveListingButton from "@/components/listings/SaveListingButton";
 import { useSavedListings } from "@/hooks/useSavedListings";
 
@@ -639,8 +639,7 @@ export default function CatalogGrid({
                     href="/requests/create"
                     className="px-4 py-2 bg-brand-gold hover:bg-brand-gold-500 text-brand-blue-950 rounded-xl text-xs font-bold shadow-xs transition-colors"
                   >
-                    <span className="sm:hidden">{SHORT_REQUEST_EQUIPMENT_LABEL}</span>
-                    <span className="hidden sm:inline">{REQUEST_EQUIPMENT_LABEL}</span>
+                    {REQUEST_EQUIPMENT_LABEL}
                   </Link>
                 </div>
               </div>

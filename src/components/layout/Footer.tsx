@@ -36,7 +36,7 @@ export default function Footer() {
             {/* Mobile App Downloads */}
             <div className="pt-2 space-y-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300 block">
-                Mobile Marketplace App
+                Get the Labmatrix App
               </span>
               <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-2">
                 <a

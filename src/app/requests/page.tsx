@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import LoadMoreButton from "@/components/listings/LoadMoreButton";
 import { formatRelativeTime } from "@/lib/formatters";
-import { REQUEST_EQUIPMENT_LABEL, SHORT_REQUEST_EQUIPMENT_LABEL } from "@/lib/marketplace-copy";
+import { REQUEST_EQUIPMENT_LABEL } from "@/lib/marketplace-copy";
 
 interface Requirement {
   id: string;
@@ -182,8 +182,7 @@ function RequestsContent() {
             className="inline-flex items-center space-x-1.5 px-4 py-2.5 rounded-xl bg-brand-gold hover:bg-brand-gold-500 text-brand-blue-950 font-bold text-xs sm:text-sm shadow-xs transition-all self-start md:self-auto whitespace-nowrap"
           >
             <PlusCircle className="w-4 h-4 text-brand-blue-950" />
-            <span className="sm:hidden">{SHORT_REQUEST_EQUIPMENT_LABEL}</span>
-            <span className="hidden sm:inline">{REQUEST_EQUIPMENT_LABEL}</span>
+            <span>{REQUEST_EQUIPMENT_LABEL}</span>
           </Link>
         </div>
 
@@ -306,15 +305,14 @@ function RequestsContent() {
               No equipment requirements found
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              Be the first to request equipment or spare parts on Labmatrix.
+              Be the first to tell suppliers what equipment or parts you need.
             </p>
             <Link
               href="/requests/create"
               className="mt-6 inline-flex items-center space-x-1.5 px-4 py-2 bg-brand-gold hover:bg-brand-gold-500 text-brand-blue-950 rounded-xl text-xs font-bold shadow-xs transition-colors"
             >
               <PlusCircle className="w-4 h-4 text-brand-blue-950" />
-              <span className="sm:hidden">{SHORT_REQUEST_EQUIPMENT_LABEL}</span>
-              <span className="hidden sm:inline">{REQUEST_EQUIPMENT_LABEL}</span>
+              <span>{REQUEST_EQUIPMENT_LABEL}</span>
             </Link>
           </div>
         ) : (

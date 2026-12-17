@@ -89,7 +89,7 @@ function CreateRequirementForm() {
         <div className="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full text-center border border-slate-200">
           <Lock className="w-12 h-12 text-brand-blue mx-auto mb-4" />
           <h2 className="text-xl font-bold text-slate-800">
-            Sign in to request equipment or spare parts
+            Sign in to request equipment or parts
           </h2>
           <p className="text-sm text-slate-600 mt-2">
             Use your email or Google account to create a buyer request on Labmatrix.

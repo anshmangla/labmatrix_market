@@ -1,14 +1,13 @@
 "use client";
 
-import React, { useState, useRef, useEffect, Suspense } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import {
   Menu,
   X,
-  Search,
   LogIn,
   UserPlus,
   Tag,
@@ -27,67 +26,19 @@ import {
   Smartphone,
 } from "lucide-react";
 import { NotificationBell } from "./NotificationBell";
+import NavbarSearch from "./NavbarSearch";
 import UserMenu from "./UserMenu";
-import { REQUEST_EQUIPMENT_LABEL, SELL_EQUIPMENT_LABEL, SHORT_REQUEST_EQUIPMENT_LABEL } from "@/lib/marketplace-copy";
+import { REQUEST_EQUIPMENT_LABEL, SELL_EQUIPMENT_LABEL } from "@/lib/marketplace-copy";
 
-function HeaderSearchInput() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const pathname = usePathname();
-  const initialQuery = pathname === "/listings" ? (searchParams?.get("query") || "") : "";
-  const [query, setQuery] = useState(initialQuery);
-
-  useEffect(() => {
-    if (pathname === "/listings") {
-      setQuery(searchParams?.get("query") || "");
-    }
-  }, [pathname, searchParams]);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = query.trim();
-    if (trimmed) {
-      router.push(`/listings?query=${encodeURIComponent(trimmed)}`);
-    } else if (pathname === "/listings") {
-      router.push("/listings");
-    }
-  };
-
-  return (
-    <form onSubmit={handleSubmit} className="relative w-full max-w-xs xl:max-w-sm">
-      <div className="relative flex items-center">
-        <Search className="absolute left-3 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search model, brand or part..."
-          className="w-full pl-8 pr-7 py-1.5 text-xs bg-slate-100 hover:bg-slate-100/80 focus:bg-white text-slate-800 placeholder-slate-400 rounded-xl border border-slate-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15 outline-none transition-all"
-        />
-        {query && (
-          <button
-            type="button"
-            onClick={() => setQuery("")}
-            className="absolute right-2 p-0.5 text-slate-400 hover:text-slate-600 rounded-full"
-            aria-label="Clear search"
-          >
-            <X className="w-3 h-3" />
-          </button>
-        )}
-      </div>
-    </form>
-  );
-}
+const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.labmatrix.market";
 
 export default function Navbar() {
   const { data: session, status } = useSession();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [marketplaceMenuOpen, setMarketplaceMenuOpen] = useState(false);
   const [mobileMarketplaceOpen, setMobileMarketplaceOpen] = useState(true);
-  const [mobileSearchQuery, setMobileSearchQuery] = useState("");
   const marketplaceDropdownRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  const router = useRouter();
 
   const signInUrl = pathname && pathname !== "/auth/signin" && pathname !== "/auth/signup"
     ? `/auth/signin?callbackUrl=${encodeURIComponent(pathname)}`
@@ -118,17 +69,6 @@ export default function Navbar() {
     };
   }, [marketplaceMenuOpen]);
 
-  const handleMobileSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    const trimmed = mobileSearchQuery.trim();
-    setMobileMenuOpen(false);
-    if (trimmed) {
-      router.push(`/listings?query=${encodeURIComponent(trimmed)}`);
-    } else {
-      router.push("/listings");
-    }
-  };
-
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -149,7 +89,7 @@ export default function Navbar() {
           </div>
 
           {/* Desktop 3-Tab Primary Navigation */}
-          <nav className="hidden min-[1360px]:flex items-center space-x-1 text-sm font-semibold flex-shrink-0">
+          <nav className="hidden xl:flex items-center space-x-1 text-sm font-semibold flex-shrink-0">
             {/* 1. Marketplace (with dropdown) */}
             <div className="relative" ref={marketplaceDropdownRef}>
               <div className="flex items-center">
@@ -228,6 +168,21 @@ export default function Navbar() {
                       <p className="text-[11px] text-slate-500 mt-0.5">Boards, pumps, lamps, detectors & parts</p>
                     </div>
                   </Link>
+                  <a
+                    href={PLAY_STORE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMarketplaceMenuOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl p-2.5 text-slate-800 transition-colors hover:bg-slate-50"
+                  >
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-gold/15">
+                      <Smartphone className="h-3.5 w-3.5 text-brand-blue" aria-hidden="true" />
+                    </span>
+                    <span>
+                      <span className="block text-xs font-bold">Get the Android App</span>
+                      <span className="block text-[11px] text-slate-500">Available on Google Play</span>
+                    </span>
+                  </a>
                 </div>
               )}
             </div>
@@ -257,27 +212,16 @@ export default function Navbar() {
             </Link>
           </nav>
 
-          {/* Desktop Integrated Search Bar */}
-          <div className="hidden min-[1360px]:flex min-w-0 flex-1 justify-center max-w-sm mx-2">
-            <Suspense fallback={<div className="w-full h-8 bg-slate-100 rounded-xl animate-pulse" />}>
-              <HeaderSearchInput />
-            </Suspense>
-          </div>
+          <NavbarSearch
+            key={pathname}
+            onOpen={() => {
+              setMarketplaceMenuOpen(false);
+              setMobileMenuOpen(false);
+            }}
+          />
 
           {/* Desktop marketplace and account actions */}
-          <div className="hidden min-[1360px]:flex items-center space-x-2 flex-shrink-0">
-            {/* Direct CTA: Get Mobile App */}
-            <a
-              href="https://play.google.com/store/apps/details?id=com.labmatrix.market"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-700 hover:text-brand-blue hover:bg-slate-100 transition-all whitespace-nowrap"
-              title="Get Labmatrix Android App on Google Play"
-            >
-              <Smartphone className="w-3.5 h-3.5 text-brand-gold" />
-              <span>Get App</span>
-            </a>
-
+          <div className="hidden xl:flex items-center space-x-2 flex-shrink-0">
             <Link
               href="/listings/create"
               className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-black tracking-wide text-brand-blue bg-brand-gold hover:bg-brand-gold-300 shadow-xs hover:shadow-sm transition-all whitespace-nowrap"
@@ -325,7 +269,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Right Controls: Bell + Menu Toggle */}
-          <div className="flex items-center space-x-1 min-[1360px]:hidden">
+          <div className="flex items-center space-x-1 xl:hidden">
             {session?.user && <NotificationBell />}
             <button
               type="button"
@@ -342,20 +286,7 @@ export default function Navbar() {
 
       {/* Streamlined Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="min-[1360px]:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-4 shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto animate-in slide-in-from-top-2 duration-150">
-          
-          {/* Mobile Search Bar */}
-          <form onSubmit={handleMobileSearch} className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-            <input
-              type="search"
-              value={mobileSearchQuery}
-              onChange={(e) => setMobileSearchQuery(e.target.value)}
-              placeholder="Search model, brand or part..."
-              className="w-full pl-9 pr-4 py-2 text-xs bg-slate-100 text-slate-800 placeholder-slate-400 rounded-xl border border-slate-200 focus:border-brand-blue focus:bg-white outline-none"
-            />
-          </form>
-
+        <div className="xl:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-4 shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto animate-in slide-in-from-top-2 duration-150">
           {/* Marketplace actions */}
           <div className="grid grid-cols-2 gap-2">
             <Link
@@ -377,8 +308,7 @@ export default function Navbar() {
               <div className="w-8 h-8 rounded-xl bg-brand-blue text-white flex items-center justify-center mb-1.5 shadow-xs">
                 <FileQuestion className="w-4 h-4 text-white" />
               </div>
-              <span className="text-xs font-black text-brand-blue sm:hidden">{SHORT_REQUEST_EQUIPMENT_LABEL}</span>
-              <span className="hidden text-xs font-black text-brand-blue sm:inline">{REQUEST_EQUIPMENT_LABEL}</span>
+              <span className="text-xs font-black text-brand-blue">{REQUEST_EQUIPMENT_LABEL}</span>
             </Link>
           </div>
 
@@ -579,7 +509,7 @@ export default function Navbar() {
             {/* Mobile App Callout Card */}
             <div className="pt-2 border-t border-slate-100">
               <a
-                href="https://play.google.com/store/apps/details?id=com.labmatrix.market"
+                href={PLAY_STORE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
@@ -597,7 +527,7 @@ export default function Navbar() {
                   </div>
                   <div className="text-left">
                     <p className="text-xs font-bold text-white group-hover:text-brand-gold transition-colors">
-                      Labmatrix Mobile App
+                      Get the Android App
                     </p>
                     <p className="text-[10px] text-slate-300">
                       Real-time deal &amp; quote alerts on Android
