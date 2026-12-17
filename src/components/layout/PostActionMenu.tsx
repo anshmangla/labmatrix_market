@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { PlusCircle, FileQuestion, ChevronDown, Tag } from "lucide-react";
+import { REQUEST_EQUIPMENT_LABEL, SELL_EQUIPMENT_LABEL } from "@/lib/marketplace-copy";
 
 export default function PostActionMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -46,7 +47,7 @@ export default function PostActionMenu() {
         }`}
         aria-expanded={isOpen}
         aria-haspopup="true"
-        aria-label="Create listing or post requirement"
+        aria-label="Sell or request equipment and parts"
       >
         <PlusCircle className="w-4 h-4 text-brand-blue flex-shrink-0" />
         <span>Post / Sell</span>
@@ -71,7 +72,7 @@ export default function PostActionMenu() {
             <div className="flex-1 min-w-0">
               <div className="flex items-center space-x-1.5">
                 <span className="text-xs font-black text-slate-900 group-hover:text-brand-blue">
-                  Sell Equipment / Spares
+                  {SELL_EQUIPMENT_LABEL}
                 </span>
                 <span className="text-[10px] font-bold text-brand-blue bg-brand-gold/30 px-1.5 py-0.2 rounded">
                   Seller
@@ -83,7 +84,7 @@ export default function PostActionMenu() {
             </div>
           </Link>
 
-          {/* Action 2: Post Buyer Requirement */}
+          {/* Buyer request */}
           <Link
             href="/requests/create"
             onClick={() => setIsOpen(false)}
@@ -95,7 +96,7 @@ export default function PostActionMenu() {
             <div className="flex-1 min-w-0">
               <div className="flex items-center space-x-1.5">
                 <span className="text-xs font-black text-slate-900 group-hover:text-brand-blue">
-                  Post Sourcing Requirement
+                  {REQUEST_EQUIPMENT_LABEL}
                 </span>
                 <span className="text-[10px] font-bold text-brand-blue bg-brand-blue-100/60 px-1.5 py-0.2 rounded">
                   Buyer

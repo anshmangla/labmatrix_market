@@ -13,6 +13,7 @@ import {
   ArrowRight,
   Clock,
 } from "lucide-react";
+import { REQUEST_EQUIPMENT_LABEL, SUBMIT_FOR_REVIEW_LABEL } from "@/lib/marketplace-copy";
 
 const CATEGORIES = [
   "HPLC & UHPLC",
@@ -88,10 +89,10 @@ function CreateRequirementForm() {
         <div className="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full text-center border border-slate-200">
           <Lock className="w-12 h-12 text-brand-blue mx-auto mb-4" />
           <h2 className="text-xl font-bold text-slate-800">
-            Sign In Required to Request Equipment
+            Sign in to request equipment or spare parts
           </h2>
           <p className="text-sm text-slate-600 mt-2">
-            Please sign in with your email or Google account to post an equipment or spare part request.
+            Use your email or Google account to create a buyer request on Labmatrix.
           </p>
           <Link
             href="/auth/signin"
@@ -142,7 +143,7 @@ function CreateRequirementForm() {
 
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Failed to submit requirement");
+        setError(data.error || "Failed to submit request");
         setLoading(false);
         return;
       }
@@ -221,10 +222,10 @@ function CreateRequirementForm() {
             ← Back to All Buyer Requests
           </Link>
           <h1 className="text-3xl font-extrabold text-slate-900">
-            Post an Equipment or Spare Part Request
+            {REQUEST_EQUIPMENT_LABEL}
           </h1>
           <p className="text-sm text-slate-600 mt-1">
-            Post your equipment or spare part requirements. Qualified suppliers and laboratories submit offers directly through the platform.
+            Describe what you need so suppliers and laboratories can respond with an offer.
           </p>
         </div>
 
@@ -239,7 +240,7 @@ function CreateRequirementForm() {
           {/* Item Type Selector */}
           <div className="bg-white rounded-2xl p-6 shadow-xs border border-slate-200 space-y-4">
             <label className="block text-sm font-bold text-slate-900">
-              What type of requirement are you posting? *
+              What are you looking for? *
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
@@ -499,11 +500,7 @@ function CreateRequirementForm() {
               className="px-8 py-3.5 bg-brand-blue hover:bg-brand-blue-500 text-white font-bold rounded-xl shadow-lg transition-all disabled:opacity-50 flex items-center space-x-2 text-sm cursor-pointer"
             >
               <span>
-                {loading
-                  ? "Submitting..."
-                  : itemType === "SPARE_PART"
-                  ? "Post Spare Part Request"
-                  : "Post Equipment Requirement"}
+                {loading ? "Submitting..." : SUBMIT_FOR_REVIEW_LABEL}
               </span>
               {!loading && <ArrowRight className="w-4 h-4" />}
             </button>

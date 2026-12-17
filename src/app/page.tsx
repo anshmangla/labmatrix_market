@@ -27,6 +27,7 @@ import { formatPrice, formatRelativeTime } from "@/lib/formatters";
 import { getOptimizedImageUrl, IMAGE_PRESETS } from "@/lib/images";
 import SaveListingButton from "@/components/listings/SaveListingButton";
 import { toJsonLd } from "@/lib/json-ld";
+import { REQUEST_EQUIPMENT_LABEL, SELL_EQUIPMENT_LABEL, SHORT_REQUEST_EQUIPMENT_LABEL } from "@/lib/marketplace-copy";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -189,7 +190,7 @@ export default async function Home() {
     {
       question: "Can I find hard-to-source or refurbished spare parts for older instruments?",
       answer:
-        "Yes. In our dedicated Spare Parts hub (/spare-parts), laboratories and service engineers can source tested working surplus, refurbished boards, replacement power supplies, and OEM modules. If you cannot find a specific part, you can post a wanted requirement to notify suppliers nationwide.",
+        `Yes. In our dedicated Spare Parts hub, laboratories and service engineers can source tested working surplus, refurbished boards, replacement power supplies, and OEM modules. If you cannot find a specific part, choose "${REQUEST_EQUIPMENT_LABEL}" to ask suppliers for it.`,
     },
     {
       question: "How is buyer and seller confidentiality maintained?",
@@ -199,7 +200,7 @@ export default async function Home() {
     {
       question: "How do I list surplus laboratory instruments for sale?",
       answer:
-        "Simply sign in with your email or Google account, click '+ List equipment', select whether you are listing a complete machine or a spare part, provide instrument specifications with photos and expected price range, and submit. Once verified by our administration team, your listing will be published live.",
+        `Sign in with your email or Google account and choose "${SELL_EQUIPMENT_LABEL}". Select the item type, add specifications, photos, and an asking price range, then submit for review. Labmatrix publishes your listing after approval.`,
     },
   ];
 
@@ -261,28 +262,29 @@ export default async function Home() {
           </form>
 
           {/* Quick Action CTAs */}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <div className="mx-auto grid max-w-md grid-cols-2 gap-3 pt-2 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center">
             <Link
               href="/listings/create"
               prefetch={false}
-              className="inline-flex items-center space-x-1.5 bg-brand-gold text-brand-blue-950 hover:bg-brand-gold-500 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition-all shadow-xs"
+              className="inline-flex items-center justify-center gap-1.5 bg-brand-gold text-brand-blue-950 hover:bg-brand-gold-500 font-bold px-2 py-2 rounded-xl text-center text-xs sm:px-4 sm:text-sm transition-all shadow-xs"
             >
-              <Tag className="w-3.5 h-3.5 text-brand-blue-950" />
-              <span>+ List equipment</span>
+              <Tag className="w-3.5 h-3.5 shrink-0 text-brand-blue-950" />
+              <span>{SELL_EQUIPMENT_LABEL}</span>
             </Link>
 
             <Link
               href="/requests/create"
               prefetch={false}
-              className="inline-flex items-center space-x-1.5 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-4 py-2 rounded-xl text-xs sm:text-sm transition-all"
+              className="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-2 py-2 rounded-xl text-center text-xs sm:px-4 sm:text-sm transition-all"
             >
-              <FileQuestion className="w-3.5 h-3.5 text-brand-gold" />
-              <span>Post requirement</span>
+              <FileQuestion className="w-3.5 h-3.5 shrink-0 text-brand-gold" />
+              <span className="sm:hidden">{SHORT_REQUEST_EQUIPMENT_LABEL}</span>
+              <span className="hidden sm:inline">{REQUEST_EQUIPMENT_LABEL}</span>
             </Link>
 
             <Link
               href="/requests"
-              className="inline-flex items-center space-x-1 text-slate-300 hover:text-white font-semibold px-3 py-2 text-xs sm:text-sm transition-colors"
+              className="col-span-2 inline-flex items-center justify-center space-x-1 text-slate-300 hover:text-white font-semibold px-3 py-2 text-xs sm:text-sm transition-colors"
             >
               <span>View Buyer Requests →</span>
             </Link>
@@ -571,10 +573,10 @@ export default async function Home() {
             <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-col">
               <div className="text-2xl font-black text-brand-blue mb-2">01</div>
               <h3 className="font-bold text-slate-900 text-base">
-                List Equipment or Post Request
+                Sell or Request Equipment &amp; Parts
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                Add equipment specs, high-res photos, and approximate price range. Or post the machine or spare parts your laboratory needs.
+                Add specs, photos, and an asking price to sell an item. If you are buying, describe the equipment or spare part your lab needs.
               </p>
             </div>
 

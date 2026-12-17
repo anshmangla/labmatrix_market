@@ -18,6 +18,7 @@ import {
 import { getOptimizedImageUrl, IMAGE_PRESETS } from "@/lib/images";
 import LoadMoreButton from "@/components/listings/LoadMoreButton";
 import { formatPrice } from "@/lib/formatters";
+import { SELL_EQUIPMENT_LABEL } from "@/lib/marketplace-copy";
 import SaveListingButton from "@/components/listings/SaveListingButton";
 
 export interface Listing {
@@ -225,7 +226,7 @@ export default function ListingsClient({
             className="inline-flex items-center space-x-2 px-5 py-3 rounded-xl bg-brand-gold text-brand-blue hover:bg-brand-gold-300 font-bold text-sm shadow-md transition-all self-start md:self-auto"
           >
             <PlusCircle className="w-4 h-4 text-brand-blue" />
-            <span>List a Machine</span>
+            <span>{SELL_EQUIPMENT_LABEL}</span>
           </Link>
         </div>
 
@@ -390,7 +391,7 @@ export default function ListingsClient({
                 className="inline-flex items-center space-x-2 px-4 py-2 bg-brand-gold text-brand-blue hover:bg-brand-gold-300 font-bold rounded-xl text-xs shadow-xs"
               >
                 <PlusCircle className="w-4 h-4 text-brand-blue" />
-                <span>List a Machine</span>
+                <span>{SELL_EQUIPMENT_LABEL}</span>
               </Link>
             </div>
           </div>

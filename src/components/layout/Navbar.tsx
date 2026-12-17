@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { NotificationBell } from "./NotificationBell";
 import UserMenu from "./UserMenu";
+import { REQUEST_EQUIPMENT_LABEL, SELL_EQUIPMENT_LABEL, SHORT_REQUEST_EQUIPMENT_LABEL } from "@/lib/marketplace-copy";
 
 function HeaderSearchInput() {
   const router = useRouter();
@@ -148,7 +149,7 @@ export default function Navbar() {
           </div>
 
           {/* Desktop 3-Tab Primary Navigation */}
-          <nav className="hidden lg:flex items-center space-x-1 text-xs xl:text-sm font-semibold flex-shrink-0">
+          <nav className="hidden min-[1360px]:flex items-center space-x-1 text-sm font-semibold flex-shrink-0">
             {/* 1. Marketplace (with dropdown) */}
             <div className="relative" ref={marketplaceDropdownRef}>
               <div className="flex items-center">
@@ -257,14 +258,14 @@ export default function Navbar() {
           </nav>
 
           {/* Desktop Integrated Search Bar */}
-          <div className="hidden lg:flex flex-1 justify-center max-w-sm mx-2">
+          <div className="hidden min-[1360px]:flex min-w-0 flex-1 justify-center max-w-sm mx-2">
             <Suspense fallback={<div className="w-full h-8 bg-slate-100 rounded-xl animate-pulse" />}>
               <HeaderSearchInput />
             </Suspense>
           </div>
 
-          {/* Desktop Direct Actions: + List equipment & Post requirement */}
-          <div className="hidden lg:flex items-center space-x-2 flex-shrink-0">
+          {/* Desktop marketplace and account actions */}
+          <div className="hidden min-[1360px]:flex items-center space-x-2 flex-shrink-0">
             {/* Direct CTA: Get Mobile App */}
             <a
               href="https://play.google.com/store/apps/details?id=com.labmatrix.market"
@@ -277,22 +278,20 @@ export default function Navbar() {
               <span>Get App</span>
             </a>
 
-            {/* Direct CTA 1: Sell / List Equipment */}
             <Link
               href="/listings/create"
               className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-black tracking-wide text-brand-blue bg-brand-gold hover:bg-brand-gold-300 shadow-xs hover:shadow-sm transition-all whitespace-nowrap"
             >
               <Tag className="w-3.5 h-3.5 text-brand-blue" />
-              <span>+ List equipment</span>
+              <span>{SELL_EQUIPMENT_LABEL}</span>
             </Link>
 
-            {/* Direct CTA 2: Post Buyer Requirement */}
             <Link
               href="/requests/create"
               className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 hover:text-brand-blue bg-white hover:bg-slate-50 border border-slate-300 hover:border-slate-400 transition-all whitespace-nowrap shadow-2xs"
             >
               <FileQuestion className="w-3.5 h-3.5 text-slate-500" />
-              <span>Post requirement</span>
+              <span>{REQUEST_EQUIPMENT_LABEL}</span>
             </Link>
 
             {/* User Session / Auth Controls */}
@@ -326,7 +325,7 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Right Controls: Bell + Menu Toggle */}
-          <div className="flex items-center space-x-1 lg:hidden">
+          <div className="flex items-center space-x-1 min-[1360px]:hidden">
             {session?.user && <NotificationBell />}
             <button
               type="button"
@@ -343,7 +342,7 @@ export default function Navbar() {
 
       {/* Streamlined Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-4 shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto animate-in slide-in-from-top-2 duration-150">
+        <div className="min-[1360px]:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-4 shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto animate-in slide-in-from-top-2 duration-150">
           
           {/* Mobile Search Bar */}
           <form onSubmit={handleMobileSearch} className="relative">
@@ -357,7 +356,7 @@ export default function Navbar() {
             />
           </form>
 
-          {/* Direct Mobile Action Cards: List equipment + Post requirement */}
+          {/* Marketplace actions */}
           <div className="grid grid-cols-2 gap-2">
             <Link
               href="/listings/create"
@@ -367,8 +366,7 @@ export default function Navbar() {
               <div className="w-8 h-8 rounded-xl bg-brand-gold text-brand-blue flex items-center justify-center mb-1.5 shadow-xs">
                 <Tag className="w-4 h-4 text-brand-blue" />
               </div>
-              <span className="text-xs font-black text-brand-blue">+ List equipment</span>
-              <span className="text-[10px] text-slate-600 mt-0.5">Sell instruments & spares</span>
+              <span className="text-xs font-black text-brand-blue">{SELL_EQUIPMENT_LABEL}</span>
             </Link>
 
             <Link
@@ -379,8 +377,8 @@ export default function Navbar() {
               <div className="w-8 h-8 rounded-xl bg-brand-blue text-white flex items-center justify-center mb-1.5 shadow-xs">
                 <FileQuestion className="w-4 h-4 text-white" />
               </div>
-              <span className="text-xs font-black text-brand-blue">Post requirement</span>
-              <span className="text-[10px] text-slate-600 mt-0.5">Request machines or parts</span>
+              <span className="text-xs font-black text-brand-blue sm:hidden">{SHORT_REQUEST_EQUIPMENT_LABEL}</span>
+              <span className="hidden text-xs font-black text-brand-blue sm:inline">{REQUEST_EQUIPMENT_LABEL}</span>
             </Link>
           </div>
 

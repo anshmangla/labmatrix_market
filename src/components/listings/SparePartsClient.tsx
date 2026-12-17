@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useEffectEvent } from "react";
 import Link from "next/link";
+import { REQUEST_SPARE_PART_LABEL, SELL_SPARE_PART_LABEL } from "@/lib/marketplace-copy";
 import { useSearchParams } from "next/navigation";
 import {
   Wrench,
@@ -286,7 +287,7 @@ export default function SparePartsClient({
                 className="inline-flex items-center space-x-2 bg-brand-gold text-brand-blue hover:bg-brand-gold-300 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all shadow-md"
               >
                 <FileQuestion className="w-4 h-4 text-brand-blue" />
-                <span>Request a Spare Part</span>
+                <span>{REQUEST_SPARE_PART_LABEL}</span>
               </Link>
 
               <Link
@@ -294,7 +295,7 @@ export default function SparePartsClient({
                 className="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all"
               >
                 <PlusCircle className="w-4 h-4 text-brand-gold" />
-                <span>List Surplus Parts</span>
+                <span>{SELL_SPARE_PART_LABEL}</span>
               </Link>
             </div>
           </div>
@@ -347,7 +348,7 @@ export default function SparePartsClient({
               >
                 <PlusCircle className="w-3.5 h-3.5 text-brand-blue" />
                 <span>
-                  {activeTab === "available" ? "+ List a Spare Part" : "+ Post Part Request"}
+                  {activeTab === "available" ? SELL_SPARE_PART_LABEL : REQUEST_SPARE_PART_LABEL}
                 </span>
               </Link>
             </div>
@@ -469,7 +470,7 @@ export default function SparePartsClient({
                     className="inline-flex items-center space-x-1.5 px-4 py-2 bg-brand-gold hover:bg-brand-gold-500 text-brand-blue-950 text-xs font-bold rounded-xl shadow-xs transition-colors"
                   >
                     <PlusCircle className="w-4 h-4 text-brand-blue-900" />
-                    <span>List First Spare Part</span>
+                    <span>{SELL_SPARE_PART_LABEL}</span>
                   </Link>
                 </div>
               </div>
@@ -594,7 +595,7 @@ export default function SparePartsClient({
                 </h3>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto">
                   Searching for an obsolete, out-of-production, or urgent replacement part?
-                  Post a wanted requirement to notify testing labs and suppliers nationwide.
+                  Request a spare part so labs and suppliers can respond.
                 </p>
                 <div className="pt-2">
                   <Link
@@ -602,7 +603,7 @@ export default function SparePartsClient({
                     className="inline-flex items-center space-x-1.5 px-4 py-2 bg-brand-gold hover:bg-brand-gold-500 text-brand-blue-950 text-xs font-bold rounded-xl shadow-xs transition-colors"
                   >
                     <PlusCircle className="w-4 h-4 text-brand-blue-900" />
-                    <span>Post Part Wanted</span>
+                    <span>{REQUEST_SPARE_PART_LABEL}</span>
                   </Link>
                 </div>
               </div>

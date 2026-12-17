@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Phone, Mail, MapPin, ExternalLink, ShieldCheck } from "lucide-react";
+import { REQUEST_EQUIPMENT_LABEL, SELL_EQUIPMENT_LABEL } from "@/lib/marketplace-copy";
 
 export default function Footer() {
   return (
@@ -119,7 +120,7 @@ export default function Footer() {
                   href="/listings/create"
                   className="hover:text-brand-gold font-semibold transition-colors"
                 >
-                  + List Surplus / Refurbished Machinery
+                  {SELL_EQUIPMENT_LABEL}
                 </Link>
               </li>
               <li>
@@ -127,7 +128,7 @@ export default function Footer() {
                   href="/requests/create"
                   className="hover:text-brand-gold font-semibold transition-colors"
                 >
-                  + Post Instrument Requirement
+                  {REQUEST_EQUIPMENT_LABEL}
                 </Link>
               </li>
             </ul>

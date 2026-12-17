@@ -20,6 +20,9 @@ import LoadMoreButton from "@/components/listings/LoadMoreButton";
 import { formatPrice } from "@/lib/formatters";
 import SaveListingButton from "@/components/listings/SaveListingButton";
 import { Listing } from "./ListingsClient";
+import { REQUEST_EQUIPMENT_LABEL } from "@/lib/marketplace-copy";
+
+const SELL_NEW_INSTRUMENT_LABEL = "Sell a New Instrument";
 
 const CATEGORIES = [
   "ALL",
@@ -213,13 +216,13 @@ export default function NewInstrumentsClient({
                 className="inline-flex items-center space-x-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all shadow-md"
               >
                 <PlusCircle className="w-4 h-4 text-slate-950" />
-                <span>List Brand New Instrument</span>
+                <span>{SELL_NEW_INSTRUMENT_LABEL}</span>
               </Link>
               <Link
                 href="/requests/create?type=new_instrument"
                 className="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all"
               >
-                <span>Request Custom Quote →</span>
+                <span>{REQUEST_EQUIPMENT_LABEL}</span>
               </Link>
             </div>
           </div>
@@ -385,7 +388,7 @@ export default function NewInstrumentsClient({
                 className="inline-flex items-center space-x-2 px-4 py-2 bg-emerald-600 text-white hover:bg-emerald-700 font-bold rounded-xl text-xs shadow-xs"
               >
                 <PlusCircle className="w-4 h-4" />
-                <span>List Brand New Instrument</span>
+                <span>{SELL_NEW_INSTRUMENT_LABEL}</span>
               </Link>
             </div>
           </div>

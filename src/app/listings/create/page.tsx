@@ -20,6 +20,7 @@ import {
   Eye,
 } from "lucide-react";
 import { errorMessage } from "@/lib/errors";
+import { SELL_EQUIPMENT_LABEL, SUBMIT_FOR_REVIEW_LABEL } from "@/lib/marketplace-copy";
 import PdfViewerModal from "@/components/listings/PdfViewerModal";
 
 const CATEGORIES = [
@@ -275,10 +276,10 @@ function CreateListingForm() {
         <div className="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full text-center border border-slate-200">
           <Lock className="w-12 h-12 text-brand-blue mx-auto mb-4" />
           <h2 className="text-xl font-bold text-slate-800">
-            Sign In Required to List Items
+            Sign in to sell equipment or spare parts
           </h2>
           <p className="text-sm text-slate-600 mt-2">
-            Please sign in with your email or Google account to list machinery or spare parts on Labmatrix.
+            Use your email or Google account to create a listing on Labmatrix.
           </p>
           <Link
             href="/auth/signin"
@@ -515,7 +516,7 @@ function CreateListingForm() {
             ← Back to All Listings
           </Link>
           <h1 className="text-3xl font-extrabold text-slate-900">
-            List Equipment or Spare Parts
+            {SELL_EQUIPMENT_LABEL}
           </h1>
           <p className="text-sm text-slate-600 mt-1">
             Your contact details remain completely private. Inquiries and proposals are coordinated securely.
@@ -1032,13 +1033,7 @@ function CreateListingForm() {
               className="px-8 py-3.5 bg-brand-blue hover:bg-brand-blue-500 text-white font-bold rounded-xl shadow-lg transition-all disabled:opacity-50 flex items-center space-x-2 text-sm cursor-pointer"
             >
               <span>
-                {loading
-                  ? "Publishing..."
-                  : itemType === "SPARE_PART"
-                  ? "Publish Spare Part Listing"
-                  : itemType === "NEW_INSTRUMENT"
-                  ? "Publish New Instrument Listing"
-                  : "Publish Machine Listing"}
+                {loading ? "Submitting..." : SUBMIT_FOR_REVIEW_LABEL}
               </span>
               {!loading && <ArrowRight className="w-4 h-4" />}
             </button>

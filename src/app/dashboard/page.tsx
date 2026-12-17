@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 import type { InquiryWithTarget, ListingRecord, NotificationRecord, RequirementRecord, UserProfile } from "@/types/records";
 import { formatPrice } from "@/lib/formatters";
+import { REQUEST_EQUIPMENT_LABEL, SELL_EQUIPMENT_LABEL, SELL_SPARE_PART_LABEL } from "@/lib/marketplace-copy";
 
 function DashboardContent() {
   const { data: session, status, update: updateSession } = useSession();
@@ -355,21 +356,21 @@ function DashboardContent() {
               className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-brand-gold hover:bg-brand-gold-500 text-brand-blue-950 text-xs font-bold rounded-xl transition-colors shadow-xs"
             >
               <PlusCircle className="w-3.5 h-3.5 text-brand-blue-900" />
-              <span>List Machine</span>
+              <span>{SELL_EQUIPMENT_LABEL}</span>
             </Link>
             <Link
               href="/listings/create?type=spare_part"
               className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-slate-100 hover:bg-brand-blue-50 hover:text-brand-blue text-slate-800 text-xs font-bold rounded-xl transition-colors border border-slate-200 shadow-xs"
             >
               <Wrench className="w-3.5 h-3.5 text-brand-blue" />
-              <span>List Spare Part</span>
+              <span>{SELL_SPARE_PART_LABEL}</span>
             </Link>
             <Link
               href="/requests/create"
               className="inline-flex items-center space-x-1.5 px-3.5 py-2 bg-brand-blue hover:bg-brand-blue-500 text-white text-xs font-bold rounded-xl transition-colors shadow-xs"
             >
               <FileQuestion className="w-3.5 h-3.5" />
-              <span>Post Request</span>
+              <span>{REQUEST_EQUIPMENT_LABEL}</span>
             </Link>
           </div>
         </div>
@@ -570,7 +571,7 @@ function DashboardContent() {
                   className="mt-5 inline-flex items-center space-x-1.5 px-4 py-2 bg-brand-gold hover:bg-brand-gold-500 text-brand-blue-950 text-xs font-bold rounded-xl shadow-xs transition-colors"
                 >
                   <PlusCircle className="w-4 h-4 text-brand-blue-900" />
-                  <span>List Your First Machine</span>
+                  <span>{SELL_EQUIPMENT_LABEL}</span>
                 </Link>
               </div>
             ) : (
@@ -757,15 +758,14 @@ function DashboardContent() {
                   No equipment requests posted yet
                 </h3>
                 <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-                  Looking for a specific testing machine? Post your requirement
-                  and verified suppliers will respond with matching inventory.
+                  Looking for a specific instrument or spare part? Submit a request so suppliers can respond with matching inventory.
                 </p>
                 <Link
                   href="/requests/create"
                   className="mt-5 inline-flex items-center space-x-1.5 px-4 py-2 bg-brand-gold hover:bg-brand-gold-500 text-brand-blue-950 text-xs font-bold rounded-xl shadow-xs transition-colors"
                 >
                   <PlusCircle className="w-4 h-4 text-brand-blue-900" />
-                  <span>Post First Requirement</span>
+                  <span>{REQUEST_EQUIPMENT_LABEL}</span>
                 </Link>
               </div>
             ) : (

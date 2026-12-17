@@ -26,6 +26,7 @@ import {
 import { getOptimizedImageUrl } from "@/lib/images";
 import { toJsonLd } from "@/lib/json-ld";
 import { formatPrice, formatDate } from "@/lib/formatters";
+import { REQUEST_EQUIPMENT_LABEL } from "@/lib/marketplace-copy";
 
 export const dynamic = "force-dynamic";
 
@@ -361,7 +362,7 @@ export default async function ListingDetailPage({
                 </div>
                 <p className="text-xs text-amber-800 mt-1 max-w-2xl leading-relaxed">
                   This specific unit has been sold. However, Labmatrix actively sources certified refurbished &amp; pre-owned{" "}
-                  <strong>{listing.title}</strong> across India. Submit an inquiry or post a sourcing request to get notified when equivalent stock arrives.
+                  <strong>{listing.title}</strong> across India. Submit an inquiry or request a similar item to get notified when equivalent stock arrives.
                 </p>
               </div>
             </div>
@@ -369,7 +370,7 @@ export default async function ListingDetailPage({
               href={`/requests/create?title=${encodeURIComponent(listing.title)}&category=${encodeURIComponent(listing.category)}`}
               className="inline-flex items-center justify-center space-x-1.5 px-4 py-2.5 rounded-xl bg-brand-blue text-white hover:bg-brand-blue-700 text-xs font-bold shadow-xs transition-all whitespace-nowrap self-start sm:self-auto"
             >
-              <span>Post Sourcing Request</span>
+              <span>{REQUEST_EQUIPMENT_LABEL}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
